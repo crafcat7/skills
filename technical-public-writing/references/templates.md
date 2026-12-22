@@ -91,6 +91,43 @@ That totals about 2,400 words of body text; with headings, figure and table capt
 
 **When there is no controlled experiment or A/B data**: downgrade claims to "observational" — state the observation window, sample size and denominator, subject/workload, and counterexamples or exceptions; use "pre-/post-launch observation" or "replay" rather than "treatment group / control group", and make no causal claims. The central claim can be "under X conditions we observed Y; causality is not yet established". Do not invent baselines, experiments, or variation; a "primary figure" is not required, but a table, example, or verifiable log is. For release notes that affect user decisions, state explicitly that "no controlled experiment was run".
 
+### A2. Engineering exploration report
+
+Use when the document is a retrospective of an investigation rather than a formal paper, launch announcement, or commit log. A series may share a project-title prefix and numbering convention; give each report a specific subject and use the number of sections the evidence requires.
+
+```markdown
+# [System/project]: [specific engineering question or decision]
+[Optional subtitle: workload, hardware, version, or comparison scope]
+
+[Opening: concrete symptom or tension; one measured observation;
+the decision this investigation was meant to inform.]
+
+## 1. [Locate the actual problem]
+[Baseline and context; distinguish what is observed from what is suspected.]
+
+## 2. [Try a specific approach]
+[Why this was worth trying; relevant implementation detail; test conditions;
+results, including the cases that changed the next decision.]
+
+## 3. [Follow the evidence to the next experiment]
+[Alternative, counterexample, regression, or uncertainty; what was changed
+or ruled out. Do not invent a trial to fill this section.]
+
+## 4. [Recheck results and correctness]
+[Comparable before/after data; repeat count/variation, semantics,
+compatibility, and distinct metrics or baselines where appropriate.]
+
+## 5. [Final decisions and applicability]
+[What remained in the implementation, what was excluded and why,
+selection/fallback conditions, costs, and what is still unverified.]
+
+## Appendix / evidence and reproduction
+[Versions, configurations, full logs/tables, original sources and links
+as appropriate. Keep decisive conditions next to the claims they qualify.]
+```
+
+Merge sections for a short piece instead of repeating the opening or ending. Prefer section titles that name the actual experiment, symptom, or choice to the bracketed placeholders. Chronology is useful only when the result of one experiment explains why the next was needed. Keep cold/warm runs, prefill/decode, peak/cumulative allocations, isolated operations/end-to-end measurements, or analogous dimensions separate where relevant; retain negative and incomplete comparisons with their actual conditions. Preserve the original document's version boundary and evidence when rewriting; do not import later maintenance or unpublished data into the public version.
+
 ### B. Technical report / paper-style report
 
 ```markdown

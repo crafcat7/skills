@@ -160,3 +160,20 @@ If space allows, keep the purpose, "to assess launch risk"; uninformative evalua
 > **How to integrate**: Rules are configured in `sampling/policy.yaml`, and the replay script is `eval/replay-30d` (fictional paths); the 100% queue is disabled by default. Run a 2-week canary on a single business line first, and expand only after reaching a miss rate below 20% and a P95 wait time below 24 hours.
 
 Note: This example does not introduce a "latest SOTA" or "unanimous user praise" that was not supplied; every number traces back to the scope of "the same annotations, 30 days, 3 business lines," and the conclusion retains counterexamples and revert conditions. In real writing, also include the full measurement-basis table, data sources, and figure captions.
+
+
+## 12. Engineering exploration: From feature list to decision record
+
+The following is a fictional editing example. All measurements, settings, and implementation details are illustrative; they are not a claim about any real project.
+
+**Weak**
+
+> We comprehensively optimized the execution path through innovative batching and memory reuse. The results demonstrate a significant performance improvement while maintaining correctness, laying a solid foundation for future work.
+
+**Usable**
+
+> At batch size 32, the baseline took 18.0 ms per request (median of five warm runs). Profiling showed repeated preparation of the same input. Sharing the prepared buffer reduced the median request time to 13.5 ms. A second prototype also removed one copy, but two of 100 fixed-input predictions changed; it was not retained because the current path requires exact agreement.
+>
+> The final implementation shares preparation only when the input layout and format match. Other cases use the original path. The fixed-input checks for the retained path matched the baseline, but cold requests and higher concurrency were not measured.
+
+What changed: the opening identifies an actual cost; the trial results explain the retained implementation and discarded experiment; correctness requirements and untested conditions constrain the conclusion. The revision is a record of engineering judgment rather than a list of claimed improvements. In a real report, use the original measurements and exact validation conditions; never substitute numbers from this example.

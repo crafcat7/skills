@@ -73,6 +73,14 @@ If any item hits, note the severity and location first; there is no need to expa
 - [ ] **[P1]** Result conditions, failure modes, and "when not to use it" are actionable; an adoption/next-steps entry point exists. (§3.5)
 - [ ] **[P1]** At around 3,000 words, use the [A′ condensed skeleton](templates.md#a-3000-word-condensed-skeleton) to make tradeoffs rather than filling all nine sections; with no controlled experiment, use the observational style. (templates §2)
 
+### Engineering exploration report
+- [ ] **[P1]** The opening identifies the actual problem and the baseline; sections follow the decision-relevant experiments, not a list of commits or generic headings. (template A2)
+- [ ] **[P0]** Experiment stages, versions, and comparison conditions are distinguishable; prototype or isolated-metric results are not presented as integrated/end-to-end gains.
+- [ ] **[P1]** Regressions, rejected alternatives, and unresolved results that affect the final decision are retained, along with the reason for the next step; no invented trial or personal experience.
+- [ ] **[P1]** The conclusion names the retained and excluded paths, selection/fallback conditions, correctness checks, and untested boundaries rather than repeating every intermediate improvement.
+- [ ] **[P0]** Revisions preserve the approved version/scope, data, figures, code, sources and disclosures; no unsupported post-version or private evidence is imported. Verify changed content and nearby structure against the source.
+- [ ] **[P2]** Series titles, headings, terminology and units are consistent but not mechanically uniform; remove empty transitions, forced contrasts, overstatement, and repeated summaries.
+
 ### Release note / launch blog
 - [ ] **[P1]** The first screen answers "what shipped, is it available now, why does it matter to me, and how do I use it"; state the model name/version/date/price or migration window. (§3.5)
 - [ ] **[P0]** Compatibility with the previous version, breaking changes, known regressions, or rollback information are present; gains are not the only thing reported. (§3.5)
