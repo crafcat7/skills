@@ -1,6 +1,6 @@
 ---
 name: technical-public-writing
-description: Use when drafting, outlining, rewriting, or reviewing a public technical article, engineering deep dive, technical report, model or system report, release note, README or model card, benchmark report, or incident postmortem. Covers the document contract, evidence ledger, structure, prose, figures/tables/code, AI-use safeguards, and release gates. Not for API reference, tutorials, commit messages, or routine internal notes.
+description: Use when drafting, outlining, rewriting, or reviewing a public technical article, engineering deep dive, engineering exploration report, technical report, model or system report, release note, README or model card, benchmark report, or incident postmortem. Covers the document contract, evidence ledger, structure, prose, figures/tables/code, AI-use safeguards, and release gates. Not for API reference, tutorials, commit messages, or routine internal notes.
 ---
 
 # Technical Public Writing
@@ -21,7 +21,7 @@ Turn technical work into public documentation that **strangers will finish readi
 3. **Numbers must carry a condition package**: conditions, baseline, metric, absolute and relative change, sample size/repetitions, variation; when you cannot provide them, state "single run / variance not reported" and explain the effect on the conclusion. When reporting only the peak, give typical values or a range in the body, or state when the result does not apply. A bare "N× improvement" must not be written. See [§2.4](references/standard.md#24-numbers-performance-and-comparisons).
 4. **Write limitations as a choice guide**: where it applies and where it does not, known failures, untested scope, costs, and the conditions that trigger fallback or a revised conclusion. The limitations must not stop at "there are still shortcomings". See [§2.5](references/standard.md#25-causality-limitations-and-uncertainty).
 5. **Headings are the argument**: the main title and H2s alone should reconstruct "problem → approach → evidence → boundaries → action". Each section's first paragraph answers the question; the conclusion introduces no new claims. See [§3](references/standard.md#3-structure-and-narrative).
-6. **When cutting, preserve the complete proposition first**: actor, action, condition/timing, modality, negation/exception, ownership/side effects, and failure/consequence — none of them may be lost. Cut reasoning process, repetition, and decoration; do not cut conditions or boundaries. See [§4.3.4](references/standard.md#43-terminology-modality-and-precision).
+6. **When cutting, preserve the complete proposition first**: actor, action, condition/timing, modality, negation/exception, ownership/side effects, and failure/consequence — none of them may be lost. Cut drafting chatter, repetitive explanation, and decoration; preserve the tested alternatives, observations, and engineering reasoning that explain a decision, as well as conditions and boundaries. See [§4.3.4](references/standard.md#43-terminology-modality-and-precision).
 7. **Figures, tables, and code must carry the argument**: the primary figure can explain the core on its own; captions contain their own conditions and conclusions; the body explains the figure; code must run or be marked as pseudocode; numbers agree everywhere. See [§5](references/standard.md#5-figures-tables-code-and-equations).
 8. **Attribution and version are commitments**: author, date, version/scope, license, access/reproduction entry points, conflict-of-interest disclosure, and correction entry points are all present; disclose AI involvement per applicable policy (where no policy exists, disclosure is recommended but not a blocker). Keep a record of major updates; never silently change conclusions. See [§7.4](references/standard.md#74-release-and-maintenance).
 
@@ -34,6 +34,7 @@ Write the 7-line document contract (template: [templates.md §1](references/temp
 | Genre | Reader question | Default skeleton |
 |---|---|---|
 | Engineering deep dive / technical blog | What constraint did they hit, why did they do it this way, and can I borrow it? | Lede → key takeaways → problem/constraints → overview → key decisions and costs → results → failures/boundaries → adoption ([template A](references/templates.md#a-engineering-deep-dive--technical-blog)) |
+| Engineering exploration report | What did the investigation reveal, which options were tried, and why did the final implementation take this form? | Concrete tension → baseline → successive experiments and counterexamples → final decisions and fallback → verified results and boundaries ([template A2](references/templates.md#a2-engineering-exploration-report)) |
 | Technical report | What is the mechanism, does the evidence support it, and where are the boundaries? | Abstract → introduction/contributions → background/related work → method → implementation/setup → evaluation → limitations → conclusion → appendix ([template B](references/templates.md#b-technical-report--paper-style-report)) |
 | Release note / release blog | What shipped, why should I care, how do I use it, and what does it cost? | Changes → evidence → availability/usage → migration/known issues → in-depth report ([template C](references/templates.md#c-release-note--launch-blog)) |
 | Evaluation / benchmark report | What was measured, how, and where does it generalize? | Question → protocol → main results → variation/slices → failures → recommendations → reproduction ([template D](references/templates.md#d-evaluation--benchmark-report)) |
@@ -51,9 +52,21 @@ Source order: your own raw data/code → first-hand public documents (papers, of
 - Write the H2/H3 headings and, for each section, one sentence on "what this section proves or explains", then run the **headings-only test**. If the H2/H3 headings alone cannot reconstruct the argument, do not write the body yet.
 - Open with the concrete problem or result, then give context. Rewrite the abstract/lede/key takeaways after the body is written, so they are promises kept.
 - Offer three entry layers within the same piece: 30 seconds = title + lede + 3–5 key takeaways; 5 minutes = body + primary figure/table; 30 minutes = appendices, conditions, and reproduction links. For a short 3,000-word piece, allocate the budget with the [A′ condensed skeleton](references/templates.md#a-3000-word-condensed-skeleton); without a controlled experiment, use observational writing and do not invent baselines or variation.
-- Engineering deep dive / technical report: write each key change as "**motivation → approach → evidence → cost**", and give one reasonable alternative plus why it was rejected; for release notes, READMEs, and other genres, use this pattern where it fits rather than forcing it. Do not write an engineering deep dive as a development timeline.
+- Engineering deep dive / technical report: write each key change as "**motivation → approach → evidence → cost**", and give one reasonable alternative plus why it was rejected; for release notes, READMEs, and other genres, use this pattern where it fits rather than forcing it. Do not write a commit-by-commit development diary. An engineering exploration report may follow the causal sequence of the investigation when one result genuinely motivates the next experiment.
 - Give each principle a single detailed home; keep the necessary contract where it is used and link to that home. Put full configurations, derivations, and extended tables in appendices.
 - The conclusion only closes what has been proven and ends with an action, boundary, or next step; do not write "the future looks bright".
+
+### Engineering exploration writing profile
+
+Use when reconstructing a completed investigation or unifying a series of technical reports. The argument should read as an experienced engineer's account of how the evidence led to a decision, not a feature catalogue or a commit log.
+
+- Start with the concrete problem and baseline. Follow only the attempted approaches whose results affected the next choice; keep rejected or inconclusive experiments and regressions, without inventing trials or personal experiences.
+- Separate prototypes from integrated/final implementations, distinct baselines and metrics, and measured outcomes from inferred explanations. Isolated kernel, capacity, or dispatch-count improvements do not establish end-to-end gains.
+- Explicitly close with what was retained, what was excluded and why, the fallback/selection conditions, correctness checks, and what remains unverified.
+- Prefer precise, direct, idiomatic language and headings that name actual engineering questions or decisions. Remove empty transitions, formulaic contrasts, repetition, and promotional language. For short reports a strong lede may also serve as the main conclusions. Use consistent title conventions, terminology and heading hierarchy across a series without forcing identical section counts.
+- When revising, preserve the approved version/date boundary, technical evidence, figures, tables, code, references and disclosures. Do not introduce subsequent maintenance or unrelated results unless the author requests them. Verify edits in place.
+
+See [template A2](references/templates.md#a2-engineering-exploration-report), the [genre-specific checklist](references/review-checklist.md#engineering-exploration-report), and the [fictional before/after example](references/examples.md#12-engineering-exploration-from-feature-list-to-decision-record).
 
 ### 4. Draft and self-edit
 
